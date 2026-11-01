@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react'
 
 const answers: Record<string, string> = {
@@ -13,15 +13,24 @@ export function EnquiryChat() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState([{ from: 'bot', text: 'Hi. Have a question about donating? I can help you find the right next step.' }])
   const [input, setInput] = useState('')
+  const mountedRef = useRef(false)
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => { mountedRef.current = false }
+  }, [])
 
   async function ask(question: string) {
     const fallback = answers[question] ?? 'Thanks for your question. Please leave your details in the pledge form and our NSS team will get back to you.'
+    if (!mountedRef.current) return
     setMessages((current) => [...current, { from: 'user', text: question }])
     try {
       const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
       const data = await response.json()
+      if (!mountedRef.current) return
       setMessages((current) => [...current, { from: 'bot', text: response.ok ? data.enquiry.answer : fallback }])
     } catch {
+      if (!mountedRef.current) return
       setMessages((current) => [...current, { from: 'bot', text: fallback }])
     }
   }
