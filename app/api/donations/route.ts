@@ -5,7 +5,7 @@ import { db } from '@/lib/db'
 export async function GET() {
   try {
     const result = await db.execute(sql`
-      SELECT id, donor_name, phone, category, description, preference, created_at
+      SELECT id, donor_name, phone, category, description, preference, receiving_point, created_at
       FROM donations
       ORDER BY created_at DESC
       LIMIT 200
