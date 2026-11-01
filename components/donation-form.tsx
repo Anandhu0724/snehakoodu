@@ -28,7 +28,7 @@ export function DonationForm() {
     <label>Tell us a little more<textarea name="description" required placeholder="Example: clean, gently-used clothes for children" rows={3} /></label>
     <label>Where would you like to send it?<select name="receivingPoint" defaultValue="" required><option value="" disabled>Select a receiving point</option><option>Computer Science Department</option><option>Civil Department</option><option>AI Department</option><option>EEE Department</option><option>ECE Department</option><option>MECH Department</option><option>S&amp;H Department</option><option>Reception</option></select></label>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Pledge my donation'} {!loading && <ArrowUpRight />}</button>
+    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Thankyou for your Kindess'} {!loading && <ArrowUpRight />}</button>
     <p className="form-note">Every pledge is reviewed by the NSS Unit 180 team.</p>
   </form>
 }
