@@ -24,6 +24,6 @@ export default function Page() {
 
     <section className="donate-section container" id="donate"><div className="donate-heading"><div><p className="eyebrow">03 / Make it real</p><h2>Ready to<br /><em>give back?</em></h2></div><p>Fill in the details below and our team will make the rest simple.</p></div><div className="donate-panel"><div className="panel-top"><span>YOUR MESSAGE</span><span>03 / 03</span></div><DonationForm /></div></section>
 
-    <div className="contact-bar container"><a href="tel:9994420724">99944 20724</a><a href="mailto:nssunitno.180@gmail.com">nssunitno.180@gmail.com</a><a href="https://instagram.com/nss_mbc?mdxt=b2l0ZnJvaW5icHd4" target="_blank" rel="noreferrer">@nss_mbc</a></div><EnquiryChat />
+    <div className="contact-bar container" aria-label="Official Snehakoodu contact details"><a href="tel:+919994420724" aria-label="Call NSS Unit 180 at 99944 20724">99944 20724</a><a href="https://mail.google.com/mail/?view=cm&fs=1&to=nssunitno.180@gmail.com" target="_blank" rel="noreferrer" aria-label="Email NSS Unit 180 through Gmail">nssunitno.180@gmail.com</a><a href="https://instagram.com/nss_mbc?mdxt=b2l0ZnJvaW5icHd4" target="_blank" rel="noreferrer" aria-label="Visit NSS MBC on Instagram">instagram.com/nss_mbc</a></div><EnquiryChat />
   </main>
 }
