@@ -1,5 +1,4 @@
 import { ArrowDown, ArrowUpRight, Heart } from 'lucide-react'
-import { DonationScene } from '@/components/donation-scene'
 import { DonationForm } from '@/components/donation-form'
 import { EnquiryChat } from '@/components/enquiry-chat'
 
@@ -14,7 +13,7 @@ export default function Page() {
   return <main className="site-shell">
     <nav className="nav container"><a className="brand" href="#home"><img className="org-logo" src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/nss%20logo%20black-NisBVipGTIvmdZgyD2vB19RgBwkBiY.png" alt="National Service Scheme logo" /><span>സ്നേഹക്കൂട്<small>NSS UNIT 180</small></span></a><div className="nav-links"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#impact">Impact</a><a className="nav-cta" href="#donate">Donate <ArrowUpRight /></a></div><a className="mobile-cta" href="#donate"><Heart /></a></nav>
 
-    <section className="hero container" id="home"><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot" /> Snehakoodu · Small acts, big impact</p><h1>Small acts.<br /><em>Big impact.</em></h1><p className="hero-title-malayalam">സ്നേഹക്കൂട്</p><p className="hero-subtitle">Share what you can, give what you can, and help us pass a little kindness forward.</p><div className="hero-actions"><a className="primary-button" href="#donate">Pledge a donation <ArrowUpRight /></a><a className="quiet-link" href="#categories">See what we collect <ArrowDown /></a></div><div className="hero-trust"><span className="trust-line" /><span>Supported by</span><strong>MBCCET · NSS CELL</strong></div></div><DonationScene /></section>
+    <section className="hero container" id="home"><div className="hero-copy"><p className="eyebrow"><span className="eyebrow-dot" /> Snehakoodu · Small acts, big impact</p><h1>Small acts.<br /><em>Big impact.</em></h1><p className="hero-title-malayalam">സ്നേഹക്കൂട്</p><p className="hero-subtitle">Share what you can, give what you can, and help us pass a little kindness forward.</p><div className="hero-actions"><a className="primary-button" href="#donate">Pledge a donation <ArrowUpRight /></a><a className="quiet-link" href="#categories">See what we collect <ArrowDown /></a></div><div className="hero-trust"><span className="trust-line" /><span>Supported by</span><strong>MBCCET · NSS CELL</strong></div></div><div className="hero-video-shell"><video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-label="Snehakoodu campaign video"><source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bank-PhmO0bccQIxK5KhWEav2KBZcT4Cmd7.mp4" type="video/mp4" />Your browser does not support the campaign video.</video></div></section>
 
     <section className="ticker"><div>IT&apos;S OKAY TO ASK <span>✦</span> YOU&apos;RE NOT ALONE <span>✦</span> ONE SMALL STEP IS STILL A STEP <span>✦</span> </div></section>
 
