@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 
-const categories = new Set(['Clothes', 'Books', 'Toys', 'Other things', 'Sponsor'])
+const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const receivingPoints = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
 const preferences = new Set(['dropoff', 'pickup'])
 

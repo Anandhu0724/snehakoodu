@@ -1,13 +1,13 @@
-import { ArrowDown, ArrowUpRight, Heart, Mail, Phone, Send } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Heart } from 'lucide-react'
 import { DonationScene } from '@/components/donation-scene'
 import { DonationForm } from '@/components/donation-form'
 import { EnquiryChat } from '@/components/enquiry-chat'
 
 const categories = [
-  { icon: '01', title: 'Talk it out', copy: 'A private space to share what has been weighing on you.', tone: 'cyan' },
-  { icon: '02', title: 'Find support', copy: 'Get connected with someone who will listen without judgement.', tone: 'amber' },
-  { icon: '03', title: 'Take one step', copy: 'Small, practical next steps for today — not everything at once.', tone: 'violet' },
-  { icon: '04', title: 'Stay connected', copy: 'A reminder that asking for help is a sign of strength.', tone: 'rose' },
+  { icon: '01', title: 'Clothes', copy: 'Clean, gently-loved clothes for every age.', tone: 'cyan' },
+  { icon: '02', title: 'Toys', copy: 'A little joy for a child to hold onto.', tone: 'amber' },
+  { icon: '03', title: 'Stationery', copy: 'Pens, pencils, colours, and learning tools.', tone: 'violet' },
+  { icon: '04', title: 'Sponsor', copy: 'Support the drive and help us reach more families.', tone: 'rose' },
 ]
 
 export default function Page() {
@@ -24,6 +24,6 @@ export default function Page() {
 
     <section className="donate-section container" id="donate"><div className="donate-heading"><div><p className="eyebrow">03 / Make it real</p><h2>Ready to<br /><em>give back?</em></h2></div><p>Fill in the details below and our team will make the rest simple.</p></div><div className="donate-panel"><div className="panel-top"><span>YOUR MESSAGE</span><span>03 / 03</span></div><DonationForm /></div></section>
 
-    <footer className="footer container"><div className="footer-art"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/foot-1eGdGWEY8OBpuDB9ILcMc344PHD4tr.jpg" alt="Contact support illustration" /></div><div className="footer-contact"><p className="eyebrow">NSS UNIT 180</p><h3>Let&apos;s make<br /><em>an impact.</em></h3><a href="mailto:nssunitno.180@gmail.com"><Mail /> nssunitno.180@gmail.com</a><a href="tel:9994420724"><Phone /> 99944 20724</a></div><div className="footer-social"><a href="https://instagram.com/nss_mbc?mdxt=b2l0ZnJvaW5icHd4" target="_blank" rel="noreferrer" aria-label="Instagram"><Send /></a><span>© 2024 Snehakoodu</span></div></footer><EnquiryChat />
+    <div className="contact-bar container"><a href="tel:9994420724">99944 20724</a><a href="mailto:nssunitno.180@gmail.com">nssunitno.180@gmail.com</a><a href="https://instagram.com/nss_mbc?mdxt=b2l0ZnJvaW5icHd4" target="_blank" rel="noreferrer">@nss_mbc</a></div><EnquiryChat />
   </main>
 }
