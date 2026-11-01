@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-import { sql } from 'drizzle-orm'
-import { db } from '@/lib/db'
+import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 const answers: Record<string, string> = {
   'What can I donate?': 'We welcome clean clothes, books, toys, other useful items, and sponsorship support.',
@@ -10,13 +9,14 @@ const answers: Record<string, string> = {
 
 export async function GET() {
   try {
-    const result = await db.execute(sql`
-      SELECT id, question, answer, source, created_at
-      FROM enquiries
-      ORDER BY created_at DESC
-      LIMIT 200
-    `)
-    return NextResponse.json({ enquiries: result.rows })
+    const supabase = createSupabaseServerClient()
+    const { data: enquiries, error } = await supabase
+      .from('enquiries')
+      .select('id, question, answer, source, created_at')
+      .order('created_at', { ascending: false })
+      .limit(200)
+    if (error) throw error
+    return NextResponse.json({ enquiries })
   } catch {
     return NextResponse.json({ error: 'Unable to load enquiries.' }, { status: 500 })
   }
@@ -31,12 +31,14 @@ export async function POST(request: Request) {
     }
 
     const answer = answers[question] ?? 'Thanks for your question. Please leave your details in the pledge form and our NSS team will get back to you.'
-    const result = await db.execute(sql`
-      INSERT INTO enquiries (question, answer, source)
-      VALUES (${question}, ${answer}, 'website')
-      RETURNING id, question, answer, created_at
-    `)
-    return NextResponse.json({ enquiry: result.rows[0] }, { status: 201 })
+    const supabase = createSupabaseServerClient()
+    const { data: enquiry, error } = await supabase
+      .from('enquiries')
+      .insert({ question, answer, source: 'website' })
+      .select('id, question, answer, created_at')
+      .single()
+    if (error) throw error
+    return NextResponse.json({ enquiry }, { status: 201 })
   } catch {
     return NextResponse.json({ error: 'Unable to save your enquiry.' }, { status: 500 })
   }

@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
-import { sql } from 'drizzle-orm'
-import { db } from '@/lib/db'
+import { createSupabaseServerClient } from '@/lib/supabase/server'
 import { sendDonorSms } from '@/lib/twilio'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
@@ -24,11 +23,13 @@ export async function POST(request: Request) {
     if (!receivingPoints.has(receivingPoint)) throw new Error('Please choose a receiving point.')
     if (!preferences.has(preference)) throw new Error('Please choose a collection preference.')
 
-    const result = await db.execute(sql`
-      INSERT INTO donations (donor_name, phone, category, description, preference, receiving_point)
-      VALUES (${donorName}, ${phone}, ${category}, ${description}, ${preference}, ${receivingPoint})
-      RETURNING id, donor_name, category, created_at
-    `)
+    const supabase = createSupabaseServerClient()
+    const { data: pledge, error } = await supabase
+      .from('donations')
+      .insert({ donor_name: donorName, phone, category, description, preference, receiving_point: receivingPoint })
+      .select('id, donor_name, category, receiving_point, created_at')
+      .single()
+    if (error) throw new Error('Unable to save your pledge.')
 
     let smsSent = false
     try {
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
       smsSent = false
     }
 
-    return NextResponse.json({ pledge: result.rows[0], smsSent }, { status: 201 })
+    return NextResponse.json({ pledge, smsSent }, { status: 201 })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to save your pledge.'
     return NextResponse.json({ error: message }, { status: 400 })
