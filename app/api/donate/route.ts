@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import { sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 
-const categories = new Set(['Talk it out', 'Find support', 'Take one step', 'Stay connected', 'Something else'])
+const categories = new Set(['Clothes', 'Books', 'Toys', 'Other things', 'Sponsor'])
+const receivingPoints = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
 const preferences = new Set(['dropoff', 'pickup'])
 
 export async function POST(request: Request) {
@@ -12,17 +13,19 @@ export async function POST(request: Request) {
     const phone = String(body.phone ?? '').trim()
     const category = String(body.category ?? '').trim()
     const description = String(body.description ?? '').trim()
+    const receivingPoint = String(body.receivingPoint ?? '').trim()
     const preference = String(body.preference ?? 'dropoff').trim()
 
     if (donorName.length < 2 || donorName.length > 120) throw new Error('Please enter a valid name.')
     if (!/^[+\d\s()-]{7,30}$/.test(phone)) throw new Error('Please enter a valid phone number.')
     if (!categories.has(category)) throw new Error('Please choose a valid category.')
     if (description.length < 2 || description.length > 1000) throw new Error('Please describe your donation.')
+    if (!receivingPoints.has(receivingPoint)) throw new Error('Please choose a receiving point.')
     if (!preferences.has(preference)) throw new Error('Please choose a collection preference.')
 
     const result = await db.execute(sql`
-      INSERT INTO donations (donor_name, phone, category, description, preference)
-      VALUES (${donorName}, ${phone}, ${category}, ${description}, ${preference})
+      INSERT INTO donations (donor_name, phone, category, description, preference, receiving_point)
+      VALUES (${donorName}, ${phone}, ${category}, ${description}, ${preference}, ${receivingPoint})
       RETURNING id, donor_name, category, created_at
     `)
 
