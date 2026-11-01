@@ -17,6 +17,7 @@ export function DonationForm() {
     const data = await response.json()
     setLoading(false)
     if (!response.ok) { setError(data.error ?? 'Please try again.'); return }
+    if (!data.smsSent) { setError('Your pledge was saved, but we could not send the confirmation SMS. Please check the phone number and try again.'); return }
     setSent(true)
   }
 
@@ -24,10 +25,9 @@ export function DonationForm() {
 
   return <form className="donation-form" onSubmit={submit}>
     <div className="form-grid"><label>Your name<input name="donorName" required placeholder="What should we call you?" /></label><label>Phone number<input name="phone" required placeholder="+91 99944 20724" /></label></div>
-    <label>What would you like to support?<select name="category" defaultValue="" required><option value="" disabled>Choose an item</option><option>Clothes</option><option>Books</option><option>Toys</option><option>Other things</option><option>Sponsor</option></select></label>
+    <label>What would you like to support?<select name="category" defaultValue="" required><option value="" disabled>Choose an item</option><option>Clothes</option><option>Toys</option><option>Stationery</option><option>Other things</option><option>Sponsor</option></select></label>
     <label>Tell us a little more<textarea name="description" required placeholder="Example: clean, gently-used clothes for children" rows={3} /></label>
     <label>Where would you like to send it?<select name="receivingPoint" defaultValue="" required><option value="" disabled>Select a receiving point</option><option>Computer Science Department</option><option>Civil Department</option><option>AI Department</option><option>EEE Department</option><option>ECE Department</option><option>MECH Department</option><option>S&amp;H Department</option><option>Reception</option></select></label>
-    <fieldset><legend>How would you prefer we respond?</legend><div className="choice-row"><label><input type="radio" name="preference" value="dropoff" defaultChecked /> Call me</label><label><input type="radio" name="preference" value="pickup" /> Send me a message</label></div></fieldset>
     {error && <p className="form-error" role="alert">{error}</p>}
     <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Pledge my donation'} {!loading && <ArrowUpRight />}</button>
     <p className="form-note">Every pledge is reviewed by the NSS Unit 180 team.</p>

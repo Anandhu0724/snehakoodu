@@ -4,7 +4,6 @@ import { sendDonorSms } from '@/lib/twilio'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const receivingPoints = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
-const preferences = new Set(['dropoff', 'pickup'])
 
 export async function POST(request: Request) {
   try {
@@ -14,14 +13,13 @@ export async function POST(request: Request) {
     const category = String(body.category ?? '').trim()
     const description = String(body.description ?? '').trim()
     const receivingPoint = String(body.receivingPoint ?? '').trim()
-    const preference = String(body.preference ?? 'dropoff').trim()
+    const preference = 'sms'
 
     if (donorName.length < 2 || donorName.length > 120) throw new Error('Please enter a valid name.')
     if (!/^[+\d\s()-]{7,30}$/.test(phone)) throw new Error('Please enter a valid phone number.')
     if (!categories.has(category)) throw new Error('Please choose a valid category.')
     if (description.length < 2 || description.length > 1000) throw new Error('Please describe your donation.')
     if (!receivingPoints.has(receivingPoint)) throw new Error('Please choose a receiving point.')
-    if (!preferences.has(preference)) throw new Error('Please choose a collection preference.')
 
     const supabase = createSupabaseServerClient()
     const { data: pledge, error } = await supabase
@@ -34,7 +32,8 @@ export async function POST(request: Request) {
     let smsSent = false
     try {
       smsSent = await sendDonorSms(phone)
-    } catch {
+    } catch (error) {
+      console.error('[v0] Donor SMS delivery failed:', error instanceof Error ? error.message : 'Unknown SMS error')
       smsSent = false
     }
 

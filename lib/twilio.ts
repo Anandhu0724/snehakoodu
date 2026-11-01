@@ -21,8 +21,8 @@ function toE164(phone: string) {
 export async function sendDonorSms(phone: string) {
   const response = await getTokenResponse(CONNECTOR_UID, { subject: { type: 'app' } })
   const metadata = response.metadata ?? {}
-  const accountSid = String(metadata.accountSid ?? metadata.account_sid ?? '')
-  const from = String(metadata.from ?? metadata.fromNumber ?? metadata.phoneNumber ?? '')
+  const accountSid = String(metadata.accountSid ?? metadata.account_sid ?? metadata.twilioAccountSid ?? '')
+  const from = String(metadata.from ?? metadata.fromNumber ?? metadata.from_number ?? metadata.phoneNumber ?? metadata.messagingServiceNumber ?? '')
   if (!accountSid || !from) throw new Error('Twilio sender details are not configured on the connector.')
 
   const body = new URLSearchParams({ To: toE164(phone), From: from, Body: MESSAGE })
