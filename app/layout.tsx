@@ -4,7 +4,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'സ്നേഹക്കൂട് — It’s okay to ask for help.',
-  description: 'A safe place to begin a conversation, find support, and take one small step with NSS Unit 180.'
+  description: 'A safe place to begin a conversation, find support, and take one small step with NSS Unit 180.',
   generator: 'v0.app',
   icons: {
     icon: [
