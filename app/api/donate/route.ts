@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
 
-const categories = new Set(['Clothes', 'Books', 'Stationery', 'Toys', 'Mixed'])
+const categories = new Set(['Talk it out', 'Find support', 'Take one step', 'Stay connected', 'Something else'])
 const preferences = new Set(['dropoff', 'pickup'])
 
 export async function POST(request: Request) {

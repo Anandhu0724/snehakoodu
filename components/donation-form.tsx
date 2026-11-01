@@ -20,15 +20,15 @@ export function DonationForm() {
     setSent(true)
   }
 
-  if (sent) return <div className="success-state"><div className="success-icon"><Check /></div><p className="eyebrow">Pledge received</p><h3>നന്ദി, നിങ്ങളുടെ സ്നേഹം എത്തും.</h3><p>We&apos;ll be in touch shortly to arrange the next step.</p><button className="text-button" onClick={() => setSent(false)}>Make another pledge <ArrowUpRight /></button></div>
+  if (sent) return <div className="success-state"><div className="success-icon"><Check /></div><p className="eyebrow">Message received</p><h3>നന്ദി, ഞങ്ങൾ നിങ്ങളോടൊപ്പം ഉണ്ട്.</h3><p>We&apos;ll be in touch shortly. You took an important first step.</p><button className="text-button" onClick={() => setSent(false)}>Make another pledge <ArrowUpRight /></button></div>
 
   return <form className="donation-form" onSubmit={submit}>
-    <div className="form-grid"><label>Donor name<input name="donorName" required placeholder="Your name" /></label><label>Phone number<input name="phone" required placeholder="+91 99944 20724" /></label></div>
-    <label>What are you sharing?<select name="category" defaultValue="" required><option value="" disabled>Select a category</option><option>Clothes</option><option>Books</option><option>Stationery</option><option>Toys</option><option>Mixed</option></select></label>
-    <label>Tell us a little more<textarea name="description" required placeholder="Example: 12 gently used children&apos;s books" rows={3} /></label>
-    <fieldset><legend>How should we receive it?</legend><div className="choice-row"><label><input type="radio" name="preference" value="dropoff" defaultChecked /> I&apos;ll drop it off</label><label><input type="radio" name="preference" value="pickup" /> Please arrange pickup</label></div></fieldset>
+    <div className="form-grid"><label>Your name<input name="donorName" required placeholder="What should we call you?" /></label><label>Phone number<input name="phone" required placeholder="+91 99944 20724" /></label></div>
+    <label>What would you like support with?<select name="category" defaultValue="" required><option value="" disabled>Choose a starting point</option><option>Talk it out</option><option>Find support</option><option>Take one step</option><option>Stay connected</option><option>Something else</option></select></label>
+    <label>Share only what feels comfortable<textarea name="description" required placeholder="You can start with one sentence..." rows={3} /></label>
+    <fieldset><legend>How would you prefer we respond?</legend><div className="choice-row"><label><input type="radio" name="preference" value="dropoff" defaultChecked /> Call me</label><label><input type="radio" name="preference" value="pickup" /> Send me a message</label></div></fieldset>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Pledge my donation'} {!loading && <ArrowUpRight />}</button>
-    <p className="form-note">Every pledge is reviewed by the NSS Unit 180 team.</p>
+    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Send a private message'} {!loading && <ArrowUpRight />}</button>
+    <p className="form-note">Your message is handled with care by the NSS Unit 180 team.</p>
   </form>
 }
