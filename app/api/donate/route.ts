@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { sendDonorSms } from '@/lib/twilio'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const receivingPoints = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
@@ -13,7 +12,7 @@ export async function POST(request: Request) {
     const category = String(body.category ?? '').trim()
     const description = String(body.description ?? '').trim()
     const receivingPoint = String(body.receivingPoint ?? '').trim()
-    const preference = 'sms'
+    const preference = 'volunteer_follow_up'
 
     if (donorName.length < 2 || donorName.length > 120) throw new Error('Please enter a valid name.')
     if (!/^[+\d\s()-]{7,30}$/.test(phone)) throw new Error('Please enter a valid phone number.')
@@ -29,15 +28,7 @@ export async function POST(request: Request) {
       .single()
     if (error) throw new Error('Unable to save your pledge.')
 
-    let smsSent = false
-    try {
-      smsSent = await sendDonorSms(phone)
-    } catch (error) {
-      console.error('[v0] Donor SMS delivery failed:', error instanceof Error ? error.message : 'Unknown SMS error')
-      smsSent = false
-    }
-
-    return NextResponse.json({ pledge, smsSent }, { status: 201 })
+    return NextResponse.json({ pledge }, { status: 201 })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to save your pledge.'
     return NextResponse.json({ error: message }, { status: 400 })

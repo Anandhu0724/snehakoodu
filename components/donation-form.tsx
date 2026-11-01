@@ -17,11 +17,10 @@ export function DonationForm() {
     const data = await response.json()
     setLoading(false)
     if (!response.ok) { setError(data.error ?? 'Please try again.'); return }
-    if (!data.smsSent) { setError('Your pledge was saved, but we could not send the confirmation SMS. Please check the phone number and try again.'); return }
     setSent(true)
   }
 
-  if (sent) return <div className="success-state"><div className="success-icon"><Check /></div><p className="eyebrow">Pledge received</p><h3>നന്ദി, നിങ്ങളുടെ സ്നേഹം എത്തും.</h3><p>We&apos;ll be in touch shortly to arrange the next step.</p><button className="text-button" onClick={() => setSent(false)}>Make another pledge <ArrowUpRight /></button></div>
+  if (sent) return <div className="success-state"><div className="success-icon"><Check /></div><p className="eyebrow">Contribution received</p><h3>Thank you for your contribution.</h3><p>Our volunteers will reach you soon with the next steps.</p><button className="text-button" onClick={() => setSent(false)}>Make another pledge <ArrowUpRight /></button></div>
 
   return <form className="donation-form" onSubmit={submit}>
     <div className="form-grid"><label>Your name<input name="donorName" required placeholder="What should we call you?" /></label><label>Phone number<input name="phone" required placeholder="+91 99944 20724" /></label></div>
