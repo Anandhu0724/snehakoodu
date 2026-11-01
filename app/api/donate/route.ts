@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { sql } from 'drizzle-orm'
 import { db } from '@/lib/db'
+import { sendDonorSms } from '@/lib/twilio'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const receivingPoints = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
@@ -29,7 +30,14 @@ export async function POST(request: Request) {
       RETURNING id, donor_name, category, created_at
     `)
 
-    return NextResponse.json({ pledge: result.rows[0] }, { status: 201 })
+    let smsSent = false
+    try {
+      smsSent = await sendDonorSms(phone)
+    } catch {
+      smsSent = false
+    }
+
+    return NextResponse.json({ pledge: result.rows[0], smsSent }, { status: 201 })
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Unable to save your pledge.'
     return NextResponse.json({ error: message }, { status: 400 })
