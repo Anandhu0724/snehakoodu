@@ -1,0 +1,34 @@
+import { NextResponse } from 'next/server'
+import { sql } from 'drizzle-orm'
+import { db } from '@/lib/db'
+
+const categories = new Set(['Clothes', 'Books', 'Stationery', 'Toys', 'Mixed'])
+const preferences = new Set(['dropoff', 'pickup'])
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json()
+    const donorName = String(body.donorName ?? '').trim()
+    const phone = String(body.phone ?? '').trim()
+    const category = String(body.category ?? '').trim()
+    const description = String(body.description ?? '').trim()
+    const preference = String(body.preference ?? 'dropoff').trim()
+
+    if (donorName.length < 2 || donorName.length > 120) throw new Error('Please enter a valid name.')
+    if (!/^[+\d\s()-]{7,30}$/.test(phone)) throw new Error('Please enter a valid phone number.')
+    if (!categories.has(category)) throw new Error('Please choose a valid category.')
+    if (description.length < 2 || description.length > 1000) throw new Error('Please describe your donation.')
+    if (!preferences.has(preference)) throw new Error('Please choose a collection preference.')
+
+    const result = await db.execute(sql`
+      INSERT INTO donations (donor_name, phone, category, description, preference)
+      VALUES (${donorName}, ${phone}, ${category}, ${description}, ${preference})
+      RETURNING id, donor_name, category, created_at
+    `)
+
+    return NextResponse.json({ pledge: result.rows[0] }, { status: 201 })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Unable to save your pledge.'
+    return NextResponse.json({ error: message }, { status: 400 })
+  }
+}

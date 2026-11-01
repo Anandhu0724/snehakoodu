@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
+  title: 'സ്നേഹക്കൂട് — Small acts. Big impact.',
+  description: 'A community donation drive by NSS Unit 180. Share what you can, give what you can.',
   generator: 'v0.app',
   icons: {
     icon: [
