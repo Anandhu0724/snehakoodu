@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, Heart, Mail, Phone, Send } from 'lucide-react'
 import { DonationScene } from '@/components/donation-scene'
 import { DonationForm } from '@/components/donation-form'
+import { EnquiryChat } from '@/components/enquiry-chat'
 
 const categories = [
   { icon: '01', title: 'Talk it out', copy: 'A private space to share what has been weighing on you.', tone: 'cyan' },
@@ -21,8 +22,8 @@ export default function Page() {
 
     <section className="impact-section" id="impact"><div className="container impact-inner"><div><p className="eyebrow">02 / Why it matters</p><h2>One honest<br /><em>conversation matters.</em></h2></div><div className="impact-statement"><span>“</span><p>You don&apos;t need the right words. You only need a place to begin.</p><div className="impact-rule" /><small>— The Snehakoodu promise</small></div></div></section>
 
-    <section className="donate-section container" id="donate"><div className="donate-heading"><div><p className="eyebrow">03 / Reach out</p><h2>Ready to<br /><em>talk to us?</em></h2></div><p>Tell us a little about what you need. You can take your time — we&apos;ll make the next step simple.</p></div><div className="donate-panel"><div className="panel-top"><span>YOUR MESSAGE</span><span>03 / 03</span></div><DonationForm /></div></section>
+    <section className="donate-section container" id="donate"><div className="donate-heading"><div><p className="eyebrow">03 / Make it real</p><h2>Ready to<br /><em>give back?</em></h2></div><p>Fill in the details below and our team will make the rest simple.</p></div><div className="donate-panel"><div className="panel-top"><span>YOUR MESSAGE</span><span>03 / 03</span></div><DonationForm /></div></section>
 
-    <footer className="footer container"><div className="footer-brand"><span className="brand-mark"><Heart /></span><span>സ്നേഹക്കൂട്<small>A little love, passed on.</small></span></div><div className="footer-contact"><a href="mailto:nssunitno.180@gmail.com"><Mail /> nssunitno.180@gmail.com</a><a href="tel:9994420724"><Phone /> 99944 20724</a></div><div className="footer-social"><a href="https://www.instagram.com" aria-label="Instagram"><Send /></a><span>© 2024 Snehakoodu</span></div></footer>
+    <footer className="footer container"><div className="footer-art"><img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/foot-1eGdGWEY8OBpuDB9ILcMc344PHD4tr.jpg" alt="Contact support illustration" /></div><div className="footer-contact"><p className="eyebrow">NSS UNIT 180</p><h3>Let&apos;s make<br /><em>an impact.</em></h3><a href="mailto:nssunitno.180@gmail.com"><Mail /> nssunitno.180@gmail.com</a><a href="tel:9994420724"><Phone /> 99944 20724</a></div><div className="footer-social"><a href="https://instagram.com/nss_mbc?mdxt=b2l0ZnJvaW5icHd4" target="_blank" rel="noreferrer" aria-label="Instagram"><Send /></a><span>© 2024 Snehakoodu</span></div></footer><EnquiryChat />
   </main>
 }
