@@ -259,6 +259,7 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .footer-logos { display: flex; align-items: center; gap: 14px; }
 .footer-logos img { display: block; width: 42px; height: 42px; object-fit: contain; mix-blend-mode: screen; }
 .footer-logos .footer-snehakoodu-logo { width: 190px; height: 70px; object-fit: contain; }
+.footer-logos .footer-college-logo { width: 190px; height: 70px; object-fit: contain; filter: invert(1); }
 .footer-contact-links { display: flex; align-items: center; gap: 22px; }
 .footer-contact-links a:hover { color: #f05b3e; }
 .footer-art { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 5px; background: #101010; }
