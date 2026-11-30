@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { isAdminAuthenticated } from '@/lib/admin-auth'
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 })
   try {
     const supabase = createSupabaseServerClient()
     const { data: donations, error } = await supabase

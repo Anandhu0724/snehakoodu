@@ -3,8 +3,20 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'സ്നേഹക്കൂട് — It’s okay to ask for help.',
-  description: 'A safe place to begin a conversation, find support, and take one small step with NSS Unit 180.',
+  title: 'സ്നേഹക്കൂട് — Small acts, big impact | NSS Unit 180',
+  description: 'Give clothes, toys, stationery, and useful items to people in need through Snehakoodu, the NSS Unit 180 drive at MBCCET Kuttikkanam.',
+  openGraph: {
+    title: 'സ്നേഹക്കൂട് — Small acts, big impact',
+    description: 'Give what you can. Help NSS Unit 180 share kindness with people in need.',
+    images: [{ url: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bank%20%284%29-Z5tL16iVORn3ocm3OQU3P6e7lFrerZ.png', width: 1200, height: 630, alt: 'Snehakoodu donation drive by NSS Unit 180' }],
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'സ്നേഹക്കൂട് — Small acts, big impact',
+    description: 'Give what you can. Help NSS Unit 180 share kindness with people in need.',
+    images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bank%20%284%29-Z5tL16iVORn3ocm3OQU3P6e7lFrerZ.png'],
+  },
   generator: 'v0.app',
   icons: {
     icon: [
