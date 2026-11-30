@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const studentDropOffs = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
-const outsideDropOffs = new Set(['Global Reprographics, Kuttikkanam', 'MyCafe, Pallikkunnu'])
+const outsideDropOffs = new Set(['Global Reprographics, Kuttikkanam', 'MyCafe, Pallikkunnu', 'MBCCET Security Hub'])
 const donorTypes = new Set(['MBCCET Student / Staff', 'Outside Contributor'])
 
 export async function POST(request: Request) {

@@ -5,7 +5,7 @@ import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react'
 
 const answers: Record<string, string> = {
   "What can I donate?": 'We welcome clean clothes, books, toys, other useful items, and sponsorship support.',
-  "Where do I drop it?": 'You can choose any listed department or Reception in the pledge form. Our team will guide you after submission.',
+  "Where do I drop it?": 'Outside contributors can drop items at Global Reprographics, Kuttikkanam; MyCafe, Pallikkunnu; or the MBCCET Security Hub. MBCCET students and staff can choose a listed department or Reception in the pledge form.',
   "Can I sponsor?": 'Yes. Choose Sponsor in the form and mention what you would like to support. The NSS team will contact you.',
 }
 

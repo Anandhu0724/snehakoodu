@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react'
 import { ArrowUpRight, Check, Loader2 } from 'lucide-react'
 
 const studentDropOffs = ['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception']
-const outsideDropOffs = ['Global Reprographics, Kuttikkanam', 'MyCafe, Pallikkunnu']
+const outsideDropOffs = ['Global Reprographics, Kuttikkanam', 'MyCafe, Pallikkunnu', 'MBCCET Security Hub']
 const categories = ['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor']
 
 export function DonationForm() {

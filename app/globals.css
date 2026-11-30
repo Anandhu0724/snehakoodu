@@ -326,6 +326,28 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .admin-table td { color: #d5d5d5; }
 .admin-table td a:hover { color: #f6d79b; }
 .admin-empty { padding: 28px; color: #9eb0ae; text-align: center; font-size: 13px; }
+.pwa-install-button, .pwa-install-help summary, .pwa-install-hint { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(246, 208, 135, .35); border-radius: 999px; padding: 11px 14px; background: rgba(8, 8, 8, .5); color: #d8c8aa; font-size: 11px; font-weight: 700; }
+.pwa-install-button, .pwa-install-help summary { cursor: pointer; }
+.pwa-install-button:hover, .pwa-install-help summary:hover { border-color: #f6d79b; color: #f6d79b; }
+.pwa-install-button svg, .pwa-install-help summary svg, .pwa-install-hint svg { width: 15px; height: 15px; color: #f05b3e; }
+.pwa-install-help { position: relative; }
+.pwa-install-help summary { list-style: none; }
+.pwa-install-help summary::-webkit-details-marker { display: none; }
+.pwa-install-help p { max-width: 260px; margin-top: 9px; color: #9eb0ae; font-size: 11px; line-height: 1.5; }
+.pwa-install-hint { border-color: transparent; color: #9eb0ae; }
+.admin-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.admin-notification-control { display: flex; align-items: center; gap: 10px; }
+.admin-alert-button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(240, 91, 62, .45); border-radius: 4px; padding: 10px 12px; background: rgba(240, 91, 62, .08); color: #f6d79b; font-size: 11px; font-weight: 700; cursor: pointer; }
+.admin-alert-button:disabled { cursor: default; opacity: .72; }
+.admin-alert-button svg { width: 14px; height: 14px; }
+.admin-notification-control > span { max-width: 220px; color: #81928e; font-size: 10px; line-height: 1.45; }
+.admin-new-count { color: #f6d79b; font-size: 10px; }
+@media (max-width: 760px) {
+  .hero-actions { flex-wrap: wrap; gap: 14px; }
+  .admin-toolbar { align-items: flex-start; flex-direction: column; }
+  .admin-actions { width: 100%; align-items: flex-start; justify-content: flex-start; flex-direction: column; }
+  .admin-notification-control { align-items: flex-start; flex-direction: column; }
+}
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-32%); } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 980px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { PwaClientSetup } from '@/components/pwa-client-setup'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
     images: ['https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Bank%20%284%29-Z5tL16iVORn3ocm3OQU3P6e7lFrerZ.png'],
   },
   generator: 'v0.app',
+  appleWebApp: {
+    capable: true,
+    title: 'Snehakoodu',
+    statusBarStyle: 'black-translucent',
+  },
   icons: {
     icon: [
       {
@@ -33,15 +39,15 @@ export const metadata: Metadata = {
         type: 'image/svg+xml',
       },
     ],
-    apple: '/apple-icon.png',
+    apple: '/pwa-icon-192.png',
   },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: 'white' },
-    { media: '(prefers-color-scheme: dark)', color: 'black' },
+    { media: '(prefers-color-scheme: light)', color: '#080808' },
+    { media: '(prefers-color-scheme: dark)', color: '#080808' },
   ],
 }
 
@@ -53,6 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
+        <PwaClientSetup />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
