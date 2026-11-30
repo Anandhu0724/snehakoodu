@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { sendPledgePushNotification } from '@/lib/push-notifications'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
 const studentDropOffs = new Set(['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception'])
@@ -40,6 +41,11 @@ export async function POST(request: Request) {
       preference: donorType,
     })
     if (error) throw error
+    try {
+      await sendPledgePushNotification(category)
+    } catch {
+      // Push delivery must not make a saved pledge appear to have failed.
+    }
     return NextResponse.json({ success: true }, { status: 201 })
   } catch {
     return NextResponse.json({ error: 'Unable to save your pledge right now. Please try again.' }, { status: 500 })

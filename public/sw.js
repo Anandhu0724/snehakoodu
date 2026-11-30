@@ -22,7 +22,7 @@ self.addEventListener('push', (event) => {
     icon: '/pwa-icon-192.png',
     badge: '/icon-light-32x32.png',
     data: { url: payload.url || '/admin' },
-    tag: 'snehakoodu-contribution',
+    tag: `snehakoodu-contribution-${Date.now()}`,
   }))
 })
 
