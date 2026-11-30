@@ -359,11 +359,34 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 }
 @media (max-width: 980px) { .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
-  .admin-shell { padding: 24px 18px; }
-  .admin-topbar { align-items: flex-start; flex-direction: column; }
-  .admin-filters { grid-template-columns: 1fr; }
-  .admin-panel { padding: 14px; }
-  .admin-table th, .admin-table td { padding: 11px 9px; }
+  .admin-shell { padding: 22px 14px; }
+  .admin-dashboard { padding-top: 24px; }
+  .admin-topbar { align-items: center; flex-direction: row; gap: 12px; margin-bottom: 22px; }
+  .admin-topbar h1 { font-size: clamp(38px, 10vw, 54px); }
+  .admin-logout { min-height: 44px; flex: 0 0 auto; padding: 10px 12px; }
+  .admin-filters { grid-template-columns: 1fr; gap: 12px; margin: 18px 0; }
+  .admin-filters input, .admin-filters select { min-height: 46px; font-size: 16px; }
+  .admin-panel { padding: 12px; }
+  .admin-toolbar { gap: 18px; }
+  .admin-total { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .admin-total strong { font-size: 38px; }
+  .admin-actions, .admin-notification-control { width: 100%; }
+  .admin-notification-control { gap: 8px; }
+  .admin-alert-button, .admin-download { width: 100%; min-height: 46px; justify-content: center; }
+  .admin-notification-control > span { max-width: none; }
+  .admin-table-wrap { overflow: visible; border: 0; }
+  .admin-table, .admin-table tbody { display: block; width: 100%; }
+  .admin-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .admin-table tbody { display: grid; gap: 10px; }
+  .admin-table tr { display: block; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 5px 12px; background: rgba(255,255,255,.025); }
+  .admin-table th, .admin-table td { min-width: 0; padding: 10px 0; }
+  .admin-table td { display: grid; grid-template-columns: minmax(92px, .7fr) minmax(0, 1.3fr); gap: 10px; overflow-wrap: anywhere; }
+  .admin-table td::before { content: attr(data-label); color: #f6d79b; font-size: 10px; font-weight: 700; }
+  .admin-empty { border: 1px solid rgba(255,255,255,.1); border-radius: 6px; padding: 20px 14px; }
+  .admin-login-card { margin-top: 3vh; }
+  .admin-login-form input { min-height: 48px; font-size: 16px; }
+  .form-submit { min-height: 48px; }
+
   .drive-strip { padding: 14px 20px; }
   .container { width: min(calc(100% - 40px), 520px); }
   .nav { padding: 14px 0; }

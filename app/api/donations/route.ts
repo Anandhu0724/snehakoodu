@@ -11,7 +11,7 @@ export async function GET() {
       .select('id, donor_name, phone, category, description, preference, receiving_point, created_at', { count: 'exact' })
       .order('created_at', { ascending: false })
       .limit(200)
-      .abortSignal(AbortSignal.timeout(4_000))
+      .abortSignal(AbortSignal.timeout(2_500))
     if (error) throw error
     return NextResponse.json({ donations, count: count ?? 0 })
   } catch {

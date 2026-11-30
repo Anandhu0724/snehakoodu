@@ -8,12 +8,25 @@ export const dynamic = 'force-dynamic'
 export default async function AdminPage() {
   if (!(await isAdminAuthenticated())) redirect('/admin/login')
 
-  const supabase = createSupabaseServerClient()
-  const { data: pledges, count, error } = await supabase
-    .from('donations')
-    .select('id, donor_name, phone, category, receiving_point, preference, created_at', { count: 'exact' })
-    .order('created_at', { ascending: false })
-    .limit(200)
-    .abortSignal(AbortSignal.timeout(4_000))
-  return <AdminPledgeTable pledges={pledges ?? []} totalCount={count ?? 0} initialLoadError={error ? 'The pledge register is temporarily unavailable. Please try again shortly.' : undefined} />
+  let pledges: { id: number; donor_name: string; phone: string; category: string; receiving_point: string; preference: string; created_at: string }[] = []
+  let totalCount = 0
+  let initialLoadError: string | undefined
+
+  try {
+    const supabase = createSupabaseServerClient()
+    const { data, count, error } = await supabase
+      .from('donations')
+      .select('id, donor_name, phone, category, receiving_point, preference, created_at', { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .limit(200)
+      .abortSignal(AbortSignal.timeout(2_500))
+
+    if (error) throw error
+    pledges = data ?? []
+    totalCount = count ?? 0
+  } catch {
+    initialLoadError = 'The pledge register is temporarily unavailable. Check the database connection and try again.'
+  }
+
+  return <AdminPledgeTable pledges={pledges} totalCount={totalCount} initialLoadError={initialLoadError} />
 }
