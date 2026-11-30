@@ -10,7 +10,7 @@ type SessionPayload = { email: string; exp: number }
 
 function getAdminPassword() {
   const password = process.env.ADMIN_PASSWORD
-  if (!password || password.length < 12) throw new Error('ADMIN_PASSWORD must contain at least 12 characters.')
+  if (!password || password.length < 10) throw new Error('ADMIN_PASSWORD must contain at least 10 characters.')
   return password
 }
 

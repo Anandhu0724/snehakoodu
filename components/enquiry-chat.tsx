@@ -45,11 +45,11 @@ export function EnquiryChat() {
 
   return <div className={`enquiry-chat ${open ? 'is-open' : ''}`}>
     {open && <section className="chat-panel" aria-label="Donation enquiry chat">
-      <div className="chat-header"><div><p className="eyebrow">NSS UNIT 180</p><h3>Ask us anything</h3></div><button className="chat-close" onClick={() => setOpen(false)} aria-label="Close enquiry chat"><X /></button></div>
+      <div className="chat-header"><div><p className="eyebrow">NSS UNIT 180</p><h3>Ask us anything</h3></div><button className="chat-close" type="button" onClick={() => setOpen(false)} aria-label="Close enquiry chat"><X /></button></div>
       <div className="chat-messages">{messages.map((message, index) => <p className={`chat-bubble ${message.from}`} key={`${message.text}-${index}`}>{message.text}</p>)}</div>
       <div className="chat-suggestions">{Object.keys(answers).map((question) => <button key={question} onClick={() => ask(question)}>{question}</button>)}</div>
       <form className="chat-input" onSubmit={submit}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type your question..." aria-label="Your question" /><button aria-label="Send question"><Send /></button></form>
     </section>}
-    <button className="chat-launcher" onClick={() => setOpen((current) => !current)} aria-label={open ? 'Close enquiry chat' : 'Open enquiry chat'}>{open ? <X /> : <MessageCircle />}<span>{open ? 'Close' : 'Enquiries'}</span><ArrowUpRight /></button>
+    <button className="chat-launcher" type="button" onClick={() => setOpen((current) => !current)} aria-label={open ? 'Close enquiry chat' : 'Open enquiry chat'}>{open ? <X /> : <MessageCircle />}<span>{open ? 'Close' : 'Enquiries'}</span><ArrowUpRight /></button>
   </div>
 }

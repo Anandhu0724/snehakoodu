@@ -28,7 +28,7 @@ function csvCell(value: string) {
   return `"${safe.replaceAll('"', '""')}"`
 }
 
-export function AdminPledgeTable({ pledges }: { pledges: Pledge[] }) {
+export function AdminPledgeTable({ pledges, totalCount, initialLoadError }: { pledges: Pledge[]; totalCount: number; initialLoadError?: string }) {
   const router = useRouter()
   const knownPledgeIds = useRef(new Set(pledges.map((item) => item.id)))
   const [search, setSearch] = useState('')
@@ -38,6 +38,7 @@ export function AdminPledgeTable({ pledges }: { pledges: Pledge[] }) {
   const [pushEnabled, setPushEnabled] = useState(false)
   const [pushError, setPushError] = useState('')
   const [newSinceOpen, setNewSinceOpen] = useState(0)
+  const [loadError, setLoadError] = useState(initialLoadError ?? '')
   useEffect(() => {
     setNotificationPermission('Notification' in window ? Notification.permission : 'unsupported')
     if ('serviceWorker' in navigator) {
@@ -48,16 +49,19 @@ export function AdminPledgeTable({ pledges }: { pledges: Pledge[] }) {
     }
   }, [])
   const { data } = useSWR<DonationsResponse>('/api/donations', fetchDonations, {
-    fallbackData: { donations: pledges, count: pledges.length },
+    fallbackData: { donations: pledges, count: totalCount },
     refreshInterval: 20_000,
+    revalidateOnMount: false,
     revalidateOnFocus: true,
     revalidateOnReconnect: true,
     onSuccess: (result) => {
+      setLoadError('')
       const arriving = result.donations.filter((item) => !knownPledgeIds.current.has(item.id))
       result.donations.forEach((item) => knownPledgeIds.current.add(item.id))
       if (!arriving.length) return
       setNewSinceOpen((count) => count + arriving.length)
     },
+    onError: () => setLoadError('The pledge register is temporarily unavailable. Please try again shortly.'),
   })
   const refreshedPledges = data?.donations ?? pledges
   const refreshedIds = useMemo(() => new Set(refreshedPledges.map((item) => item.id)), [refreshedPledges])
@@ -133,5 +137,5 @@ export function AdminPledgeTable({ pledges }: { pledges: Pledge[] }) {
     router.refresh()
   }
 
-  return <main className="admin-shell admin-dashboard"><header className="admin-topbar"><div><p className="eyebrow">NSS UNIT 180 · ADMIN</p><h1>Pledge <em>register</em></h1></div><button className="admin-logout" onClick={logout}>Log out</button></header><section className="admin-panel"><div className="admin-toolbar"><div className="admin-total"><strong>{totalPledges}</strong><span>Total pledges</span>{newSinceOpen > 0 && <span className="admin-new-count" aria-live="polite">{newSinceOpen} new since opening</span>}</div><div className="admin-actions"><div className="admin-notification-control"><button className="admin-alert-button" type="button" onClick={enableNotifications} disabled={notificationPermission === 'unsupported' || notificationPermission === 'denied'}>{pushEnabled ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}{pushEnabled ? 'Turn off background alerts' : notificationPermission === 'denied' ? 'Alerts blocked' : notificationPermission === 'unsupported' ? 'Alerts unavailable' : 'Enable background alerts'}</button><span>{pushError || (pushEnabled ? 'This device can receive alerts when the admin portal is closed.' : notificationPermission === 'denied' ? 'Allow notifications for this site in your browser settings.' : 'Enable browser notifications to receive new-pledge alerts in the background.')}</span></div><button className="admin-download" onClick={downloadCsv}>Download CSV</button></div></div><div className="admin-filters"><label>Search name or phone<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search pledges" /></label><label>Drop-off place<select value={place} onChange={(event) => setPlace(event.target.value)}><option value="all">All places</option>{places.map((value) => <option key={value}>{value}</option>)}</select></label><label>Item category<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></label></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Name</th><th>Phone</th><th>Item category</th><th>Drop-off place</th><th>Donor type</th><th>Date submitted</th></tr></thead><tbody>{visible.map((item) => <tr key={item.id}><td>{item.donor_name}</td><td><a href={`tel:${item.phone}`}>{item.phone}</a></td><td>{item.category}</td><td>{item.receiving_point}</td><td>{item.preference}</td><td>{new Date(item.created_at).toLocaleString()}</td></tr>)}</tbody></table>{visible.length === 0 && <p className="admin-empty">No pledges match these filters.</p>}</div></section></main>
+  return <main className="admin-shell admin-dashboard"><header className="admin-topbar"><div><p className="eyebrow">NSS UNIT 180 · ADMIN</p><h1>Pledge <em>register</em></h1></div><button className="admin-logout" onClick={logout}>Log out</button></header><section className="admin-panel">{loadError && <p className="admin-load-error" role="alert">{loadError}</p>}<div className="admin-toolbar"><div className="admin-total"><strong>{totalPledges}</strong><span>Total pledges</span>{newSinceOpen > 0 && <span className="admin-new-count" aria-live="polite">{newSinceOpen} new since opening</span>}</div><div className="admin-actions"><div className="admin-notification-control"><button className="admin-alert-button" type="button" onClick={enableNotifications} disabled={notificationPermission === 'unsupported' || notificationPermission === 'denied'}>{pushEnabled ? <BellRing aria-hidden="true" /> : <Bell aria-hidden="true" />}{pushEnabled ? 'Turn off background alerts' : notificationPermission === 'denied' ? 'Alerts blocked' : notificationPermission === 'unsupported' ? 'Alerts unavailable' : 'Enable background alerts'}</button><span>{pushError || (pushEnabled ? 'This device can receive alerts when the admin portal is closed.' : notificationPermission === 'denied' ? 'Allow notifications for this site in your browser settings.' : 'Enable browser notifications to receive new-pledge alerts in the background.')}</span></div><button className="admin-download" onClick={downloadCsv}>Download CSV</button></div></div><div className="admin-filters"><label>Search name or phone<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search pledges" /></label><label>Drop-off place<select value={place} onChange={(event) => setPlace(event.target.value)}><option value="all">All places</option>{places.map((value) => <option key={value}>{value}</option>)}</select></label><label>Item category<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></label></div><div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Name</th><th>Phone</th><th>Item category</th><th>Drop-off place</th><th>Donor type</th><th>Date submitted</th></tr></thead><tbody>{visible.map((item) => <tr key={item.id}><td>{item.donor_name}</td><td><a href={`tel:${item.phone}`}>{item.phone}</a></td><td>{item.category}</td><td>{item.receiving_point}</td><td>{item.preference}</td><td>{new Date(item.created_at).toLocaleString()}</td></tr>)}</tbody></table>{visible.length === 0 && <p className="admin-empty">No pledges match these filters.</p>}</div></section></main>
 }

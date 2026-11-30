@@ -17,7 +17,7 @@ export default function AdminLoginPage() {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: form.get('email'), password: form.get('password') }),
+        body: JSON.stringify({ password: form.get('password') }),
       })
       const result = await response.json()
       if (!response.ok) {
@@ -33,5 +33,5 @@ export default function AdminLoginPage() {
     }
   }
 
-  return <main className="admin-shell"><a href="/" className="admin-back">← Back to Snehakoodu</a><section className="admin-login-card"><p className="eyebrow">NSS UNIT 180 · SECURE ACCESS</p><h1>Admin<br /><em>Portal</em></h1><p className="admin-intro">Sign in to review donation pledges.</p><form className="admin-login-form" onSubmit={signIn}><label>Admin email<input name="email" type="email" autoComplete="username" defaultValue="nssunitno.180@gmail.com" required /></label><label>Password<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button form-submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button></form></section></main>
+  return <main className="admin-shell"><a href="/" className="admin-back">← Back to Snehakoodu</a><section className="admin-login-card"><p className="eyebrow">NSS UNIT 180 · SECURE ACCESS</p><h1>Admin<br /><em>Portal</em></h1><p className="admin-intro">Sign in to review donation pledges.</p><form className="admin-login-form" onSubmit={signIn}><label>Password<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button form-submit" disabled={pending}>{pending ? 'Signing in…' : 'Sign in'}</button></form></section></main>
 }
