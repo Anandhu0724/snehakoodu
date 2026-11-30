@@ -282,6 +282,9 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .chat-messages { display: flex; max-height: 180px; flex-direction: column; gap: 9px; overflow-y: auto; }
 .chat-bubble { max-width: 85%; margin: 0; border-radius: 4px; padding: 10px 12px; color: #d7d7d7; font-size: 12px; line-height: 1.45; background: #252525; }
 .chat-bubble.user { align-self: end; color: #160d0b; background: #f05b3e; }
+.chat-location-links { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-left: 10px; }
+.chat-location-links a { display: inline-flex; align-items: center; gap: 5px; color: #f05b3e; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.chat-location-links svg { width: 12px; height: 12px; }
 .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
 .chat-suggestions button { border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 7px 9px; background: transparent; color: #bbb; font-size: 10px; cursor: pointer; }
 .chat-suggestions button:hover { border-color: #f05b3e; color: #f05b3e; }
@@ -340,6 +343,7 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .admin-alert-button svg { width: 14px; height: 14px; }
 .admin-notification-control > span { max-width: 220px; color: #81928e; font-size: 10px; line-height: 1.45; }
 .admin-new-count { color: #f6d79b; font-size: 10px; }
+.admin-live-status { color: #8fa39f; font-size: 10px; }
 .admin-load-error { margin-bottom: 18px; border: 1px solid rgba(240, 91, 62, .35); border-radius: 4px; padding: 12px 14px; background: rgba(240, 91, 62, .08); color: #ffb2a4; font-size: 12px; line-height: 1.5; }
 @media (max-width: 760px) {
   .hero-actions { flex-wrap: wrap; gap: 14px; }

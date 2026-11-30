@@ -5,11 +5,12 @@ export const runtime = 'nodejs'
 
 export async function POST(request: Request) {
   try {
-    const { password } = await request.json()
-    if (typeof password !== 'string' || password.length > 512) {
-      return NextResponse.json({ error: 'Enter the admin password.' }, { status: 400 })
+    const body = await request.json() as { email?: unknown; password?: unknown }
+    const { email, password } = body ?? {}
+    if (typeof email !== 'string' || email.length > 320 || typeof password !== 'string' || password.length > 512) {
+      return NextResponse.json({ error: 'Enter the admin email and password.' }, { status: 400 })
     }
-    if (!verifyAdminCredentials(ADMIN_EMAIL, password)) {
+    if (!verifyAdminCredentials(email, password)) {
       return NextResponse.json({ error: 'Incorrect email or password.' }, { status: 401 })
     }
     const response = NextResponse.json({ ok: true })

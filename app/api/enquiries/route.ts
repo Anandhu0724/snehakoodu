@@ -3,7 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server'
 
 const answers: Record<string, string> = {
   'What can I donate?': 'We welcome clean clothes, books, toys, other useful items, and sponsorship support.',
-  'Where do I drop it?': 'Choose any listed department or Reception in the pledge form. Our team will guide you after submission.',
+  'Where do I drop it?': 'Here are our drop-off locations. Select a place in the chat for directions.',
   'Can I sponsor?': 'Yes. Choose Sponsor in the form and mention what you would like to support. The NSS team will contact you.',
 }
 

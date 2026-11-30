@@ -2,7 +2,7 @@ import 'server-only'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { cookies } from 'next/headers'
 
-export const ADMIN_EMAIL = 'nssunitno.180@gmail.com'
+export const ADMIN_EMAIL = 'nssunit.180@gmail.com'
 export const ADMIN_COOKIE = 'snehakoodu_admin_session'
 const SESSION_SECONDS = 60 * 60 * 8
 
