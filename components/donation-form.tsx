@@ -2,9 +2,8 @@
 
 import { FormEvent, useState } from 'react'
 import { ArrowUpRight, Check, Loader2 } from 'lucide-react'
+import { outsideDropOffs, studentDropOffs } from '@/lib/drop-off-places'
 
-const studentDropOffs = ['Computer Science Department', 'Civil Department', 'AI Department', 'EEE Department', 'ECE Department', 'MECH Department', 'S&H Department', 'Reception']
-const outsideDropOffs = ['Global Reprographics, Kuttikkanam', 'MyCafe, Pallikkunnu', 'MBCCET Security Hub']
 const categories = ['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor']
 
 export function DonationForm() {
@@ -45,7 +44,7 @@ export function DonationForm() {
     <label>Tell us a little more <span className="optional-label">(optional)</span><textarea name="message" maxLength={1000} placeholder="Any details that can help our volunteers" rows={3} /></label>
     <label>Drop-off place<select name="dropOffPlace" defaultValue="" required disabled={!donorType}><option value="" disabled>{donorType ? 'Choose a drop-off place' : 'Select who you are first'}</option>{dropOffs.map((place) => <option key={place}>{place}</option>)}</select></label>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Thank you for your kindness.'} {!loading && <ArrowUpRight />}</button>
+    <button className="primary-button form-submit" disabled={loading}>{loading ? <Loader2 className="spin" /> : 'Submit pledge'} {!loading && <ArrowUpRight />}</button>
     <p className="form-note">Your details are used only by the NSS Unit 180 team to coordinate this drive.</p>
   </form>
 }

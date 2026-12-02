@@ -345,6 +345,20 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .admin-new-count { color: #f6d79b; font-size: 10px; }
 .admin-live-status { color: #8fa39f; font-size: 10px; }
 .admin-load-error { margin-bottom: 18px; border: 1px solid rgba(240, 91, 62, .35); border-radius: 4px; padding: 12px 14px; background: rgba(240, 91, 62, .08); color: #ffb2a4; font-size: 12px; line-height: 1.5; }
+.nav-cta-mobile { display: none; }
+.dropoff-section { padding: 120px 0 40px; }
+.dropoff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 50px; }
+.dropoff-card { border: 1px solid rgba(227, 191, 120, .2); border-radius: 6px; padding: 28px; background: rgba(255, 255, 255, .035); }
+.dropoff-card h3 { color: #f6d79b; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.dropoff-card ul { display: grid; margin: 22px 0 0; padding: 0; list-style: none; }
+.dropoff-card li { display: flex; align-items: center; gap: 12px; border-top: 1px solid rgba(255, 255, 255, .08); padding: 13px 0; color: #d5d5d5; font-size: 14px; line-height: 1.4; }
+.dropoff-card li::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #f05b3e; }
+@media (max-width: 760px) {
+  .nav-cta-mobile { display: inline-flex; min-height: 44px; padding: 10px 16px; font-size: 12px; }
+  .dropoff-section { padding: 64px 0 16px; }
+  .dropoff-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+  .dropoff-card { padding: 22px; }
+}
 @media (max-width: 760px) {
   .hero-actions { flex-wrap: wrap; gap: 14px; }
   .admin-toolbar { align-items: flex-start; flex-direction: column; }
