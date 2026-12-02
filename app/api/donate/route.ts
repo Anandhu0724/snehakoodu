@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createSupabaseServerClient } from '@/lib/supabase/server'
+import { createPledge } from '@/lib/pledges'
 import { sendPledgePushNotification } from '@/lib/push-notifications'
 
 const categories = new Set(['Clothes', 'Toys', 'Stationery', 'Other things', 'Sponsor'])
@@ -31,16 +31,7 @@ export async function POST(request: Request) {
   if (!allowedPlaces.has(dropOffPlace)) return NextResponse.json({ error: 'Please choose a valid drop-off place.' }, { status: 400 })
 
   try {
-    const supabase = createSupabaseServerClient()
-    const { error } = await supabase.from('donations').insert({
-      donor_name: donorName,
-      phone,
-      category,
-      description: message,
-      receiving_point: dropOffPlace,
-      preference: donorType,
-    })
-    if (error) throw error
+    await createPledge({ donorName, phone, donorType, category, message, dropOffPlace })
     try {
       await sendPledgePushNotification(category)
     } catch {
