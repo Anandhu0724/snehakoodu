@@ -279,7 +279,17 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .chat-header h3 { margin-top: 5px; color: #f1f2f2; font-size: 22px; letter-spacing: -.05em; }
 .chat-close { border: 0; background: transparent; color: #999; cursor: pointer; }
 .chat-close svg { width: 17px; }
-.chat-messages { display: flex; max-height: 180px; flex-direction: column; gap: 9px; overflow-y: auto; }
+.chat-messages { display: flex; max-height: 300px; flex-direction: column; gap: 12px; overflow-y: auto; }
+.chat-message-group { display: flex; flex-direction: column; gap: 8px; }
+.chat-drop-details { display: flex; flex-direction: column; gap: 6px; padding-left: 10px; color: #bdbdbd; font-size: 11px; line-height: 1.5; }
+.chat-drop-details ul { margin: 0 0 4px; padding-left: 16px; }
+.chat-drop-heading { margin: 0; color: #f05b3e; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.chat-typing { display: inline-flex; align-items: center; gap: 4px; }
+.chat-typing span:not(.sr-only) { width: 5px; height: 5px; border-radius: 50%; background: #f05b3e; animation: chat-dot 1s infinite ease-in-out; }
+.chat-typing span:nth-child(2) { animation-delay: .15s; }
+.chat-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes chat-dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .chat-typing span:not(.sr-only) { animation: none; opacity: .7; } }
 .chat-bubble { max-width: 85%; margin: 0; border-radius: 4px; padding: 10px 12px; color: #d7d7d7; font-size: 12px; line-height: 1.45; background: #252525; }
 .chat-bubble.user { align-self: end; color: #160d0b; background: #f05b3e; }
 .chat-location-links { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding-left: 10px; }
@@ -288,6 +298,28 @@ h2 { margin-top: 16px; font-size: clamp(44px, 6vw, 78px); line-height: .92; lett
 .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
 .chat-suggestions button { border: 1px solid rgba(255,255,255,.15); border-radius: 999px; padding: 7px 9px; background: transparent; color: #bbb; font-size: 10px; cursor: pointer; }
 .chat-suggestions button:hover { border-color: #f05b3e; color: #f05b3e; }
+.chat-suggestions button:disabled, .chat-input button:disabled { opacity: .45; cursor: not-allowed; }
+.help-request-panel { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 18px; }
+.help-request-toggle { border: 1px solid rgba(246, 208, 135, .4); border-radius: 999px; padding: 8px 14px; background: transparent; color: #f6d79b; font-size: 12px; cursor: pointer; }
+.help-request-toggle:hover { border-color: #f6d79b; }
+.help-request-form { display: grid; width: min(100%, 420px); gap: 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 20px; background: rgba(18,18,18,.92); }
+.help-request-form label { display: grid; gap: 6px; color: #c8c8c8; font-size: 12px; }
+.help-request-form input, .help-request-form textarea { width: 100%; border: 1px solid rgba(255,255,255,.16); border-radius: 4px; padding: 10px; background: #0d0d0d; color: #eee; font: inherit; font-size: 13px; }
+.help-request-form textarea { resize: vertical; }
+.help-request-submit { justify-self: start; border: 0; border-radius: 4px; padding: 10px 16px; background: #f05b3e; color: #160d0b; font-size: 12px; font-weight: 800; cursor: pointer; }
+.help-request-submit:disabled { opacity: .55; cursor: wait; }
+.help-request-status { margin: 0; color: #91a8a3; font-size: 12px; }
+.help-request-status.is-error { color: #f05b3e; }
+.admin-help-section { min-height: auto; padding-top: 24px; border-top: 1px solid rgba(246, 208, 135, .15); }
+.help-requests-heading h2 { margin: 10px 0 18px; font-size: clamp(34px, 5vw, 52px); line-height: .95; letter-spacing: -.06em; }
+.help-requests-heading h2 em { color: #f05b3e; font-style: normal; }
+.help-request-empty { margin: 0; color: #91a8a3; font-size: 14px; }
+.help-request-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.help-request-card { border: 1px solid rgba(227, 191, 120, .18); border-radius: 6px; padding: 16px 18px; background: rgba(255,255,255,.03); }
+.help-request-card-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.help-request-card h3 { margin: 0; color: #f2f3f4; font-size: 16px; }
+.help-request-card time { color: #91a8a3; font-size: 12px; }
+.help-request-card p { margin: 0; color: #c9cfcc; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
 .chat-input { display: flex; gap: 8px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; }
 .chat-input input { min-width: 0; flex: 1; border: 1px solid rgba(255,255,255,.16); border-radius: 3px; padding: 10px; outline: none; background: #0d0d0d; color: #eee; font-size: 12px; }
 .chat-input button { display: grid; place-items: center; width: 38px; border: 0; border-radius: 3px; background: #f05b3e; color: #160d0b; cursor: pointer; }

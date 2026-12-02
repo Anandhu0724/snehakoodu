@@ -1,67 +1,90 @@
 'use client'
 
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, MessageCircle, Send, X } from 'lucide-react'
+import { dropOffMapLinks, outsideDropOffs, studentDropOffs } from '@/lib/drop-off-places'
+import { defaultFollowUps, welcomeMessage, type EnquiryReply } from '@/lib/enquiry-replies'
 
-type DropOffLocation = { name: string; href: string }
-type ChatMessage = { from: 'bot' | 'user'; text: string; links?: DropOffLocation[] }
+type ChatMessage = { id: number; from: 'bot' | 'user'; text: string; showDropOffs?: boolean }
 
-const dropOffLocations: DropOffLocation[] = [
-  { name: 'Global', href: 'https://maps.app.goo.gl/obPJUTu4rwYHYzvi9?g_st=aw' },
-  { name: 'MyCafe', href: 'https://maps.app.goo.gl/RgGK56pnR11uEvPH9?g_st=aw' },
-  { name: 'MBCCET College', href: 'https://maps.app.goo.gl/vj4bLq48TcDrYSm87?g_st=aw' },
-]
+const requestFailedMessage = 'Something went wrong on our side, but your question is still welcome. Please try again in a moment.'
 
-const answers: Record<string, string> = {
-  "What can I donate?": 'We welcome clean clothes, books, toys, other useful items, and sponsorship support.',
-  "Where do I drop it?": 'Here are our drop-off locations. Select a place for directions.',
-  "Can I sponsor?": 'Yes. Choose Sponsor in the form and mention what you would like to support. The NSS team will contact you.',
+function DropOffDetails() {
+  return <div className="chat-drop-details">
+    <p className="chat-drop-heading">Students drop at</p>
+    <ul>{studentDropOffs.map((point) => <li key={point}>{point}</li>)}</ul>
+    <p className="chat-drop-heading">Outside donors drop at</p>
+    <ul>{outsideDropOffs.map((point) => <li key={point}>{point}</li>)}</ul>
+    <div className="chat-location-links">{dropOffMapLinks.map((location) => <a href={location.href} key={location.name} target="_blank" rel="noopener noreferrer">{location.name}<ArrowUpRight aria-hidden="true" /></a>)}</div>
+  </div>
 }
 
 export function EnquiryChat() {
   const [open, setOpen] = useState(false)
-  const [messages, setMessages] = useState<ChatMessage[]>([{ from: 'bot', text: 'Hi. Have a question about donating? I can help you find the right next step.' }])
+  const [messages, setMessages] = useState<ChatMessage[]>([{ id: 0, from: 'bot', text: welcomeMessage }])
+  const [followUps, setFollowUps] = useState<string[]>(defaultFollowUps)
   const [input, setInput] = useState('')
-  const mountedRef = useRef(false)
+  const [isTyping, setIsTyping] = useState(false)
+  const nextIdRef = useRef(1)
+  const messagesRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    mountedRef.current = true
-    return () => { mountedRef.current = false }
-  }, [])
+    messagesRef.current?.scrollTo({ top: messagesRef.current.scrollHeight, behavior: 'smooth' })
+  }, [messages, isTyping])
+
+  function addMessage(message: Omit<ChatMessage, 'id'>) {
+    const id = nextIdRef.current++
+    setMessages((current) => [...current, { id, ...message }])
+  }
+
+  function addBotReply(reply: Pick<EnquiryReply, 'answer' | 'showDropOffs' | 'followUps'>) {
+    addMessage({ from: 'bot', text: reply.answer, showDropOffs: reply.showDropOffs })
+    setFollowUps(reply.followUps)
+  }
 
   async function ask(question: string) {
-    const fallback = answers[question] ?? 'Thanks for your question. Please leave your details in the pledge form and our NSS team will get back to you.'
-    if (!mountedRef.current) return
-    setMessages((current) => [...current, { from: 'user', text: question }])
+    const trimmed = question.trim()
+    if (!trimmed || isTyping) return
+
+    addMessage({ from: 'user', text: trimmed })
+    setInput('')
+    setIsTyping(true)
     try {
-      const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question }) })
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmed }),
+      })
       const data = await response.json()
-      if (!mountedRef.current) return
-      setMessages((current) => [...current, {
-        from: 'bot',
-        text: response.ok ? data.enquiry.answer : fallback,
-        links: question === 'Where do I drop it?' ? dropOffLocations : undefined,
-      }])
+      if (!response.ok) throw new Error(data.error ?? 'Enquiry failed')
+      addBotReply(data.reply)
     } catch {
-      if (!mountedRef.current) return
-      setMessages((current) => [...current, { from: 'bot', text: fallback }])
+      addBotReply({ answer: requestFailedMessage, showDropOffs: false, followUps: defaultFollowUps })
+    } finally {
+      setIsTyping(false)
     }
   }
 
   function submit(event: React.FormEvent) {
     event.preventDefault()
-    const question = input.trim()
-    if (!question) return
-    ask(question)
-    setInput('')
+    ask(input)
   }
 
   return <div className={`enquiry-chat ${open ? 'is-open' : ''}`}>
     {open && <section className="chat-panel" aria-label="Donation enquiry chat">
       <div className="chat-header"><div><p className="eyebrow">NSS UNIT 180</p><h3>Ask us anything</h3></div><button className="chat-close" type="button" onClick={() => setOpen(false)} aria-label="Close enquiry chat"><X /></button></div>
-      <div className="chat-messages">{messages.map((message, index) => <Fragment key={`${message.text}-${index}`}><p className={`chat-bubble ${message.from}`}>{message.text}</p>{message.links && <div className="chat-location-links">{message.links.map((location) => <a href={location.href} key={location.name} target="_blank" rel="noopener noreferrer">{location.name}<ArrowUpRight aria-hidden="true" /></a>)}</div>}</Fragment>)}</div>
-      <div className="chat-suggestions">{Object.keys(answers).map((question) => <button key={question} onClick={() => ask(question)}>{question}</button>)}</div>
-      <form className="chat-input" onSubmit={submit}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Type your question..." aria-label="Your question" /><button aria-label="Send question"><Send /></button></form>
+      <div className="chat-messages" ref={messagesRef} role="log" aria-live="polite">
+        {messages.map((message) => <div className="chat-message-group" key={message.id}>
+          <p className={`chat-bubble ${message.from}`}>{message.text}</p>
+          {message.showDropOffs && <DropOffDetails />}
+        </div>)}
+        {isTyping && <p className="chat-bubble bot chat-typing" role="status"><span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" /><span className="sr-only">NSS assistant is typing</span></p>}
+      </div>
+      <div className="chat-suggestions">{followUps.map((question) => <button key={question} type="button" disabled={isTyping} onClick={() => ask(question)}>{question}</button>)}</div>
+      <form className="chat-input" onSubmit={submit}>
+        <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask about donating, drop-offs, or help..." aria-label="Your question" maxLength={500} />
+        <button type="submit" aria-label="Send question" disabled={isTyping || !input.trim()}><Send /></button>
+      </form>
     </section>}
     <button className="chat-launcher" type="button" onClick={() => setOpen((current) => !current)} aria-label={open ? 'Close enquiry chat' : 'Open enquiry chat'}>{open ? <X /> : <MessageCircle />}<span>{open ? 'Close' : 'Enquiries'}</span><ArrowUpRight /></button>
   </div>
