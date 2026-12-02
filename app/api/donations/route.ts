@@ -11,10 +11,11 @@ export async function GET() {
       .select('id, donor_name, phone, category, description, preference, receiving_point, created_at', { count: 'exact' })
       .order('created_at', { ascending: false })
       .limit(200)
-      .abortSignal(AbortSignal.timeout(2_500))
+      .abortSignal(AbortSignal.timeout(10_000))
     if (error) throw error
     return NextResponse.json({ donations, count: count ?? 0 })
-  } catch {
+  } catch (error) {
+    console.error('Pledge register query failed:', error)
     return NextResponse.json({ error: 'Unable to load pledges.' }, { status: 500 })
   }
 }

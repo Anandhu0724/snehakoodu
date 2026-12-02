@@ -19,12 +19,13 @@ export default async function AdminPage() {
       .select('id, donor_name, phone, category, receiving_point, preference, created_at', { count: 'exact' })
       .order('created_at', { ascending: false })
       .limit(200)
-      .abortSignal(AbortSignal.timeout(2_500))
+      .abortSignal(AbortSignal.timeout(10_000))
 
     if (error) throw error
     pledges = data ?? []
     totalCount = count ?? 0
-  } catch {
+  } catch (error) {
+    console.error('Pledge register query failed:', error)
     initialLoadError = 'The pledge register is temporarily unavailable. Check the database connection and try again.'
   }
 
